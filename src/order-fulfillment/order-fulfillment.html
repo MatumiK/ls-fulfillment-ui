@@ -37,7 +37,12 @@
         <i ng-class="{'icon-ok': order.emergency}"></i>
       </td>
       <td>{{order.orderCode}}</td>
-      <td>{{order.status}}</td>
+      <!-- <td>{{order.status}}</td> -->
+
+      <td ng-show="order.status=='ORDERED'">REQUESTED</td>
+      <td ng-show="order.status=='SHIPPED'">SERVED</td>
+      <td ng-show="order.status!='ORDERED' && order.status!='SHIPPED'">{{order.status}}</td>
+
       <td>{{order.facility | facility}}</td>
       <td>{{order.program.name}}</td>
       <td>{{order.processingPeriod.name}}</td>

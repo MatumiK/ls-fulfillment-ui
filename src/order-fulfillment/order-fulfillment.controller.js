@@ -30,11 +30,11 @@
 
     controller.$inject = [
         'orderingFacilities', 'programs', 'loadingModalService', 'orders',
-        '$stateParams', '$state', 'ORDER_STATUS'
+        '$stateParams', '$state', 'ORDER_STATUS', 'facility'
     ];
 
     function controller(orderingFacilities, programs, loadingModalService, orders,
-                        $stateParams, $state, ORDER_STATUS) {
+                        $stateParams, $state, ORDER_STATUS, facility) {
 
         var vm = this;
 
@@ -118,7 +118,11 @@
             vm.programs = programs;
 
             vm.orders = orders;
-
+            vm.supplyingFacilityId = facility.id;
+            vm.orders = vm.orders.filter(function(order){
+                return order.supplyingFacility.id === vm.supplyingFacilityId; 
+            });
+            
             if ($stateParams.requestingFacilityId) {
                 vm.orderingFacility = vm.orderingFacilities.filter(function(facility) {
                     return facility.id === $stateParams.requestingFacilityId;
@@ -150,7 +154,7 @@
             stateParams.status = vm.orderStatus ? vm.orderStatus : null;
             stateParams.requestingFacilityId = vm.orderingFacility ? vm.orderingFacility.id : null;
             stateParams.programId = vm.program ? vm.program.id : null;
-
+           
             $state.go('openlmis.orders.fulfillment', stateParams, {
                 reload: true
             });

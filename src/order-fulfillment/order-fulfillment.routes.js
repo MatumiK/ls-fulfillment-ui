@@ -41,6 +41,9 @@
             ],
             areAllRightsRequired: false,
             resolve: {
+                facility: function(facilityFactory) {
+                    return facilityFactory.getUserHomeFacility();
+                }, //Lesotho eLMIS
                 supervisedFacilities: function(facilityFactory) {
                     return facilityFactory.getSupervisedFacilitiesBasedOnRights([FULFILLMENT_RIGHTS.ORDERS_VIEW]);
                 },
